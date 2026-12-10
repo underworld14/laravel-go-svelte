@@ -1,10 +1,12 @@
 # Laravel for Go Application
 
-This is a full-stack Laravel for Go application with an Inertia + React + TypeScript + Tailwind frontend.
+This is a full-stack Laravel for Go application with an Inertia + Svelte 5 + TypeScript + shadcn-svelte + Tailwind CSS v4 frontend. `go build` makes one binary that holds the backend and the built frontend.
 
 ## Project Layout
 
-- `bootstrap/app.go` — Application options (`bootstrap.Options()`), routes, middleware, database drivers, migrations, seeders, commands, schedule, listeners, jobs, and services.
+- `main.go` — Embeds `public/` (with the Vite build in `public/build`) and passes it to `bootstrap.Options`.
+- `bootstrap/app.go` — Application options (`bootstrap.Options(public)`), routes, middleware, database drivers (SQLite and PostgreSQL), migrations, seeders, commands, schedule, listeners, jobs, and services.
+- `bootstrap/assets.go` — Serves the embedded `public/` files when they are not on disk.
 - `routes/` — Route definitions (`web.go`, `api.go`, `channels.go`).
 - `handlers/` — Request handler packages organized by resource.
 - `models/` — Database models (and `CurrentUser`).
@@ -13,18 +15,21 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - `jobs/` — Queued jobs.
 - `events/` & `listeners/` — Application events and listeners.
 - `database/` — Migrations, seeders, and factories.
-- `resources/js/pages/` — Inertia React page components.
+- `resources/js/pages/` — Inertia Svelte page components (`.svelte`).
+- `resources/js/components/ui/` — shadcn-svelte components.
+- `usecases/` and `repositories/sql/` — Business logic and SQL queries used by the handlers.
 - `tests/feature/` — Feature and direct component tests using `tests.New(t)`.
 
 ## Commands
 
-- Run tests: `go test ./...` (filter by name, e.g. `go test ./tests/feature -run Posts`)
+- Run tests: `go test ./...` (filter by name, e.g. `go test ./tests/feature -run Posts`). Tests use `DATABASE_URL` from `.env`.
 - Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `go run . <command>` if the `laravel` CLI is not installed
 - Vet Go: `go vet ./...`
 - Format Go: `gofmt -w .`
-- Typecheck frontend: `npm run types:check`
-- Lint/format frontend: `npm run check` / `npm run check:fix`
-- Build frontend assets: `npm run build` (or `npm run build:ssr` for SSR)
+- Typecheck frontend: `npm run types:check` (svelte-check)
+- Check/format frontend: `npm run check` / `npm run check:fix` (svelte-check + Prettier)
+- Build frontend assets: `npm run build`
+- Build the single binary: `npm run build && CGO_ENABLED=0 go build -o app .`
 
 ## Conventions
 
@@ -44,4 +49,4 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `auth-and-authorization` — Session/request authentication, `models.CurrentUser`, `auth.Ability` policies, and permission checks.
 - `queues-and-workflows` — Queued jobs, durable workflows, events, listeners, and scheduled tasks.
 - `testing-laravel-go-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
-- `inertia-frontend` — Building Inertia v3 + React + TypeScript pages, forms, shared props, and Vite Plus assets.
+- `inertia-frontend` — Building Inertia v3 + Svelte 5 + TypeScript pages, forms, page titles, shared props, shadcn-svelte components, and Vite assets.
