@@ -28,6 +28,7 @@ func TestGuestsAreRedirectedToLogin(t *testing.T) {
 }
 
 func TestUsersCanLogInAndLogOut(t *testing.T) {
+	t.Setenv("APP_NAME", "Laravel")
 	client := tests.New(t)
 	user := client.Create(factories.User)
 
