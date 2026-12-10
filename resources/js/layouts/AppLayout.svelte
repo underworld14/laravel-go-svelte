@@ -28,9 +28,42 @@
     let { title, children }: { title: string; children: Snippet } = $props();
 
     const fallbackNavItems: SidebarMenu[] = [
-        { id: 1, parent_id: null, label: 'Dashboard', href: '/dashboard', icon: 'layout-dashboard', active_prefix: '/dashboard', sort_order: 1, is_active: true, created_at: '', updated_at: '' },
-        { id: 2, parent_id: null, label: 'Users', href: '/users', icon: 'users', active_prefix: '/users', sort_order: 2, is_active: true, created_at: '', updated_at: '' },
-        { id: 3, parent_id: null, label: 'Sidebar Menus', href: '/sidebar-menus', icon: 'menu', active_prefix: '/sidebar-menus', sort_order: 3, is_active: true, created_at: '', updated_at: '' },
+        {
+            id: 1,
+            parent_id: null,
+            label: 'Dashboard',
+            href: '/dashboard',
+            icon: 'layout-dashboard',
+            active_prefix: '/dashboard',
+            sort_order: 1,
+            is_active: true,
+            created_at: '',
+            updated_at: '',
+        },
+        {
+            id: 2,
+            parent_id: null,
+            label: 'Users',
+            href: '/users',
+            icon: 'users',
+            active_prefix: '/users',
+            sort_order: 2,
+            is_active: true,
+            created_at: '',
+            updated_at: '',
+        },
+        {
+            id: 3,
+            parent_id: null,
+            label: 'Sidebar Menus',
+            href: '/sidebar-menus',
+            icon: 'menu',
+            active_prefix: '/sidebar-menus',
+            sort_order: 3,
+            is_active: true,
+            created_at: '',
+            updated_at: '',
+        },
     ];
 
     const shared = $derived(page.props as SharedProps);
@@ -105,7 +138,10 @@
             >
                 <Link
                     href="/dashboard"
-                    class={cn('flex items-center gap-3 font-semibold tracking-tight', sidebarCollapsed && 'lg:justify-center')}
+                    class={cn(
+                        'flex items-center gap-3 font-semibold tracking-tight',
+                        sidebarCollapsed && 'lg:justify-center',
+                    )}
                     title={appName}
                 >
                     <span
@@ -167,7 +203,9 @@
                 {#each navItems as item (item.id)}
                     {@const hasChildren = Boolean(item.children?.length)}
                     {@const childActive =
-                        item.children?.some((child: SidebarMenu) => page.url.startsWith(child.active_prefix || child.href)) ?? false}
+                        item.children?.some((child: SidebarMenu) =>
+                            page.url.startsWith(child.active_prefix || child.href),
+                        ) ?? false}
                     {@const active = childActive || isActivePrefix(item.active_prefix || item.href)}
                     {@const isOpen = openSubmenus[item.id] ?? childActive}
                     {@const Icon = getSidebarIcon(item.icon)}
@@ -267,7 +305,9 @@
                                 <p class="truncate text-xs text-muted-foreground">{displayUser.email}</p>
                             </div>
                         </div>
-                        <ChevronsUpDown class={cn('size-4 shrink-0 text-muted-foreground', sidebarCollapsed && 'lg:hidden')} />
+                        <ChevronsUpDown
+                            class={cn('size-4 shrink-0 text-muted-foreground', sidebarCollapsed && 'lg:hidden')}
+                        />
                     </DropdownMenu.Trigger>
 
                     <DropdownMenu.Content

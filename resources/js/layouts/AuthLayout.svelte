@@ -44,7 +44,11 @@
 <div class="flex min-h-screen flex-col items-center justify-center bg-muted/40 px-4 py-10 text-foreground">
     <div class="w-full max-w-md">
         <div class="mb-8 flex flex-col items-center text-center">
-            <Link href="/" class="mb-4 inline-flex items-center gap-3 font-semibold tracking-tight" aria-label={appName}>
+            <Link
+                href="/"
+                class="mb-4 inline-flex items-center gap-3 font-semibold tracking-tight"
+                aria-label={appName}
+            >
                 <span
                     class="flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-lg shadow-primary/25 ring-1 ring-primary-foreground/15"
                 >
