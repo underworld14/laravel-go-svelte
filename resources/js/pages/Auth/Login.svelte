@@ -7,7 +7,7 @@
     import AuthLayout from '@/layouts/AuthLayout.svelte';
 </script>
 
-<AuthLayout title="Sign in" heading="Welcome back" description="Sign in to your account to continue">
+<AuthLayout heading="Welcome back" description="Sign in to your account to continue">
     <Form action="/login" method="post" class="flex flex-col gap-5">
         {#snippet children({ errors, processing })}
             {#if errors.credentials}

@@ -265,7 +265,7 @@
     </Table>
 {/snippet}
 
-<AppLayout title="Dashboard">
+<AppLayout>
     <TooltipProvider>
         <div class="flex flex-col gap-6">
             <!-- Hero Welcome Header -->

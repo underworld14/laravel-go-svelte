@@ -15,7 +15,7 @@
     const isSuperAdmin = $derived(accessLevel.slug === 'super_admin');
 </script>
 
-<AppLayout title={`Edit ${accessLevel.name}`}>
+<AppLayout>
     <div class="mx-auto max-w-2xl">
         <div class="mb-6">
             <Link

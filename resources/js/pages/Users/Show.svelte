@@ -35,7 +35,7 @@
     }
 </script>
 
-<AppLayout title="User Details">
+<AppLayout>
     <div class="mx-auto max-w-2xl">
         <div class="mb-6 flex items-center justify-between gap-4">
             <Link

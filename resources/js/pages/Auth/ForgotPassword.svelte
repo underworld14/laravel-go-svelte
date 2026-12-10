@@ -7,11 +7,7 @@
     import AuthLayout from '@/layouts/AuthLayout.svelte';
 </script>
 
-<AuthLayout
-    title="Forgot password"
-    heading="Reset your password"
-    description="Enter your email address and we will send you a reset link"
->
+<AuthLayout heading="Reset your password" description="Enter your email address and we will send you a reset link">
     <Form action="/forgot-password" method="post" class="flex flex-col gap-5">
         {#snippet children({ errors, processing })}
             <div class="flex flex-col gap-1.5">

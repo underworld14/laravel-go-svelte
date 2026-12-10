@@ -26,7 +26,7 @@
     }
 </script>
 
-<AppLayout title="User Access Levels">
+<AppLayout>
     <div class="flex flex-col gap-6">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>

@@ -9,13 +9,11 @@
     import type { SharedProps } from '@/types/shared';
 
     let {
-        title,
         heading,
         description,
         children,
         footer,
     }: {
-        title: string;
         heading: string;
         description: string;
         children: Snippet;
@@ -34,10 +32,6 @@
 
     useFlashToast();
 </script>
-
-<svelte:head>
-    <title>{title}</title>
-</svelte:head>
 
 <ModeWatcher />
 

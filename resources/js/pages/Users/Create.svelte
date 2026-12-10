@@ -8,7 +8,7 @@
     import AppLayout from '@/layouts/AppLayout.svelte';
 </script>
 
-<AppLayout title="Create User">
+<AppLayout>
     <div class="mx-auto max-w-2xl">
         <div class="mb-6">
             <Link

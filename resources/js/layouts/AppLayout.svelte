@@ -25,7 +25,7 @@
     import type { SharedProps } from '@/types/shared';
     import type { SidebarMenu } from '@/types/sidebar-menu';
 
-    let { title, children }: { title: string; children: Snippet } = $props();
+    let { children }: { children: Snippet } = $props();
 
     const fallbackNavItems: SidebarMenu[] = [
         {
@@ -100,10 +100,6 @@
                 : 'text-sidebar-foreground/80 hover:bg-sidebar-accent/90 hover:text-sidebar-accent-foreground dark:text-sidebar-foreground/85',
         );
 </script>
-
-<svelte:head>
-    <title>{title}</title>
-</svelte:head>
 
 <ModeWatcher />
 

@@ -307,7 +307,7 @@
     </div>
 {/snippet}
 
-<AppLayout title="Sidebar Menus">
+<AppLayout>
     <div class="flex flex-col gap-6">
         <!-- Page Header -->
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">

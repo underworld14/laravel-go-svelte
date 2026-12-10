@@ -11,7 +11,7 @@
     let { user }: { user: User } = $props();
 </script>
 
-<AppLayout title="Edit User">
+<AppLayout>
     <div class="mx-auto max-w-2xl">
         <div class="mb-6">
             <Link

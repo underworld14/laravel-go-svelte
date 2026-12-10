@@ -2,6 +2,7 @@ package bootstrap
 
 import (
 	"io/fs"
+	"os"
 
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
@@ -35,6 +36,7 @@ func Options(public fs.FS) laravel.Options {
 	}
 
 	options := laravel.Options{
+		Configure: createStorageDirs,
 		Routes: laravel.Routes{
 			Web:      routes.Web,
 			API:      routes.API,
@@ -90,4 +92,14 @@ func share(r *web.Request) (inertia.Props, error) {
 		"auth":         inertia.Props{"user": models.CurrentUser(r)},
 		"sidebarMenus": sidebarMenus,
 	}, nil
+}
+
+// createStorageDirs makes the storage directories that a binary deployed to
+// an empty folder lacks. SQLite creates its file only inside a directory that
+// exists. A failure here shows up as the clearer error of whatever then
+// opens the missing path, so it is not reported twice.
+func createStorageDirs(cfg *config.Config, _ *config.Env) {
+	for _, dir := range []string{"app/private", "app/public", "framework/sessions", "logs"} {
+		_ = os.MkdirAll(cfg.App.StoragePath(dir), 0o755)
+	}
 }

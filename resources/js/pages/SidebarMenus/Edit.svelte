@@ -47,7 +47,7 @@
     }
 </script>
 
-<AppLayout title="Edit Sidebar Menu">
+<AppLayout>
     <div class="mx-auto max-w-2xl">
         <div class="mb-6">
             <Link

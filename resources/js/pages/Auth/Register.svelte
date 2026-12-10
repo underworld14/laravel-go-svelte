@@ -7,7 +7,7 @@
     import AuthLayout from '@/layouts/AuthLayout.svelte';
 </script>
 
-<AuthLayout title="Create account" heading="Create an account" description="Enter your details below to get started">
+<AuthLayout heading="Create an account" description="Enter your details below to get started">
     <Form action="/register" method="post" class="flex flex-col gap-5">
         {#snippet children({ errors, processing })}
             <div class="flex flex-col gap-1.5">

@@ -11,22 +11,14 @@
 </script>
 
 {#if !valid}
-    <AuthLayout
-        title="Reset link expired"
-        heading="Reset link invalid or expired"
-        description="This password reset link is no longer valid"
-    >
+    <AuthLayout heading="Reset link invalid or expired" description="This password reset link is no longer valid">
         <div class="flex flex-col gap-4 text-center">
             <p class="text-sm text-muted-foreground">Please request a new password reset link to continue.</p>
             <Link href="/forgot-password" class={cn(buttonVariants(), 'w-full')}>Request new reset link</Link>
         </div>
     </AuthLayout>
 {:else}
-    <AuthLayout
-        title="Reset password"
-        heading="Set a new password"
-        description="Choose a strong password for your account"
-    >
+    <AuthLayout heading="Set a new password" description="Choose a strong password for your account">
         <Form action="/reset-password" method="post" class="flex flex-col gap-5">
             {#snippet children({ errors, processing })}
                 <input type="hidden" name="token" value={token} />

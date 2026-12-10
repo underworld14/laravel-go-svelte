@@ -8,7 +8,7 @@
     import AppLayout from '@/layouts/AppLayout.svelte';
 </script>
 
-<AppLayout title="Change Password">
+<AppLayout>
     <div class="mx-auto max-w-2xl">
         <div class="mb-6">
             <Link

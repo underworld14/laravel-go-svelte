@@ -3,6 +3,7 @@ package handlers
 import (
 	"strings"
 
+	"go.laravel.com/head"
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
 	"go.laravel.com/validation"
@@ -90,6 +91,8 @@ func (h *SidebarMenuHandler) Index(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	head.Merge(r, head.Head{Title: "Sidebar menus"})
+
 	return inertia.Render("SidebarMenus/Index", inertia.Props{
 		"menus": menus,
 		"filters": map[string]string{
@@ -108,6 +111,8 @@ func (h *SidebarMenuHandler) Create(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
+
+	head.Merge(r, head.Head{Title: "Create sidebar menu"})
 
 	return inertia.Render("SidebarMenus/Create", inertia.Props{
 		"parentOptions": parentOptions,
@@ -160,6 +165,8 @@ func (h *SidebarMenuHandler) Edit(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
+
+	head.Merge(r, head.Head{Title: "Edit sidebar menu"})
 
 	return inertia.Render("SidebarMenus/Edit", inertia.Props{
 		"menu":          loadedMenu,
