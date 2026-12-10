@@ -1,5 +1,5 @@
 import {
-    BarChart3,
+    ChartColumn,
     Bell,
     Circle,
     FileText,
@@ -11,7 +11,7 @@ import {
     Settings,
     ShieldCheck,
     Users,
-} from 'lucide-react';
+} from '@lucide/svelte';
 
 export interface SidebarIconOption {
     value: string;
@@ -28,7 +28,7 @@ export const SIDEBAR_ICON_OPTIONS: SidebarIconOption[] = [
     { value: 'key-round', label: 'Key', icon: KeyRound },
     { value: 'folder', label: 'Folder', icon: Folder },
     { value: 'file-text', label: 'Document', icon: FileText },
-    { value: 'bar-chart-3', label: 'Analytics', icon: BarChart3 },
+    { value: 'bar-chart-3', label: 'Analytics', icon: ChartColumn },
     { value: 'bell', label: 'Notifications', icon: Bell },
     { value: 'circle', label: 'Circle', icon: Circle },
 ];
