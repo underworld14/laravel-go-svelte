@@ -3,12 +3,19 @@ package tests
 import (
 	"testing"
 
+	laravel "go.laravel.com"
 	"go.laravel.com/laraveltest"
 
 	"app/bootstrap"
 )
 
 func New(t testing.TB, with ...laraveltest.Option) *laraveltest.Client {
+	return NewWith(t, bootstrap.Options(nil), with...)
+}
+
+// NewWith is New for a test that builds its own options, such as one that
+// passes embedded public files to bootstrap.Options.
+func NewWith(t testing.TB, options laravel.Options, with ...laraveltest.Option) *laraveltest.Client {
 	with = append([]laraveltest.Option{
 		laraveltest.Env(map[string]string{
 			"APP_ENV":              "testing",
@@ -29,5 +36,5 @@ func New(t testing.TB, with ...laraveltest.Option) *laraveltest.Client {
 		laraveltest.RefreshDatabase,
 	}, with...)
 
-	return laraveltest.New(t, bootstrap.Options(), with...)
+	return laraveltest.New(t, options, with...)
 }

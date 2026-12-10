@@ -1,6 +1,8 @@
 package bootstrap
 
 import (
+	"io/fs"
+
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
@@ -22,8 +24,16 @@ import (
 	"app/usecases"
 )
 
-func Options() laravel.Options {
-	return laravel.Options{
+// Options builds the application. public is the embedded public directory
+// that the binary serves when the directory is missing on disk; pass nil to
+// serve public files from disk only, as tests do.
+func Options(public fs.FS) laravel.Options {
+	embedded, err := newEmbeddedPublic(public)
+	if err != nil {
+		panic(err)
+	}
+
+	options := laravel.Options{
 		Routes: laravel.Routes{
 			Web:      routes.Web,
 			API:      routes.API,
@@ -33,11 +43,16 @@ func Options() laravel.Options {
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(auth.Session[models.User]{})
 
-			m.Web.Append(inertia.Middleware{
+			pages := inertia.Middleware{
 				Share:          share,
 				ErrorPage:      "Error",
 				EncryptHistory: true,
-			})
+			}
+			if embedded != nil {
+				m.Global.Append(embedded)
+				pages.Version = embedded.version
+			}
+			m.Web.Append(pages)
 		},
 		Views: resources.Views,
 
@@ -53,6 +68,11 @@ func Options() laravel.Options {
 
 		Services: laravel.BuildServices(services.New),
 	}
+	if embedded != nil {
+		options.ViewFuncs = embedded.viewFuncs
+	}
+
+	return options
 }
 
 func share(r *web.Request) (inertia.Props, error) {
