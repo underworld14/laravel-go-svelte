@@ -6,6 +6,7 @@ import (
 
 	"go.laravel.com/auth"
 	"go.laravel.com/hash"
+	"go.laravel.com/head"
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
 	"go.laravel.com/rate"
@@ -86,6 +87,8 @@ func (f *ChangePasswordForm) Rules() validation.Rules {
 }
 
 func (h *AuthHandler) ShowLogin(r *web.Request) *web.Response {
+	head.Merge(r, head.Head{Title: "Sign in"})
+
 	return inertia.Render("Auth/Login")
 }
 
@@ -126,6 +129,8 @@ func (h *AuthHandler) Login(r *web.Request) *web.Response {
 }
 
 func (h *AuthHandler) ShowRegister(r *web.Request) *web.Response {
+	head.Merge(r, head.Head{Title: "Create account"})
+
 	return inertia.Render("Auth/Register")
 }
 
@@ -174,6 +179,8 @@ func (h *AuthHandler) Logout(r *web.Request) *web.Response {
 }
 
 func (h *AuthHandler) ShowForgotPassword(r *web.Request) *web.Response {
+	head.Merge(r, head.Head{Title: "Forgot password"})
+
 	return inertia.Render("Auth/ForgotPassword")
 }
 
@@ -201,6 +208,12 @@ func (h *AuthHandler) ShowResetPassword(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	title := "Reset password"
+	if user == nil {
+		title = "Reset link expired"
+	}
+	head.Merge(r, head.Head{Title: title})
+
 	return inertia.Render("Auth/ResetPassword", inertia.Props{
 		"token": token,
 		"email": email,
@@ -224,6 +237,8 @@ func (h *AuthHandler) ResetPassword(r *web.Request) *web.Response {
 }
 
 func (h *AuthHandler) ShowChangePassword(r *web.Request) *web.Response {
+	head.Merge(r, head.Head{Title: "Change password"})
+
 	return inertia.Render("Auth/ChangePassword")
 }
 

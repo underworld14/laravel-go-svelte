@@ -141,8 +141,24 @@ func TestUserAccessLevelsCRUDAndSuperAdminDeleteProtection(t *testing.T) {
 		"slug": "super_admin",
 	})
 
+	// A menu limited to moderators is hidden from a super admin until the
+	// moderator level is deleted, so the delete must clear the cached menus.
+	moderation := client.Create(factories.SidebarMenu.State(func(_ *factory.Faker, menu *models.SidebarMenu) {
+		menu.Href = "/moderation"
+	}))
+	if err := model.Attach(ctx, &moderation, "user_access_levels", moderator); err != nil {
+		t.Fatalf("attach moderator level: %v", err)
+	}
+	superAdminUser := client.Create(factories.User.State(func(_ *factory.Faker, user *models.User) {
+		user.UserAccessLevelID = &superAdmin.ID
+	}))
+	client.ActingAs(&superAdminUser).Get("/user-access-levels").
+		AssertPropMissing("sidebarMenus.0")
+
 	client.ActingAs(&actor).Delete(fmt.Sprintf("/user-access-levels/%d", moderator.ID)).
 		AssertRedirect("/user-access-levels")
 
 	client.AssertModelMissing(&moderator)
+	client.ActingAs(&superAdminUser).Get("/user-access-levels").
+		AssertProp("sidebarMenus.0.href", "/moderation")
 }

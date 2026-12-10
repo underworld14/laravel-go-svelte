@@ -3,6 +3,7 @@ package handlers
 import (
 	"strings"
 
+	"go.laravel.com/head"
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
 	"go.laravel.com/validation"
@@ -67,6 +68,8 @@ func (h *UserHandler) Index(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	head.Merge(r, head.Head{Title: "Users"})
+
 	return inertia.Render("Users/Index", inertia.Props{
 		"users": paginated,
 		"filters": map[string]string{
@@ -76,6 +79,8 @@ func (h *UserHandler) Index(r *web.Request) *web.Response {
 }
 
 func (h *UserHandler) Create(r *web.Request) *web.Response {
+	head.Merge(r, head.Head{Title: "Create user"})
+
 	return inertia.Render("Users/Create", inertia.Props{})
 }
 
@@ -105,6 +110,8 @@ func (h *UserHandler) Show(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	head.Merge(r, head.Head{Title: "User details"})
+
 	return inertia.Render("Users/Show", inertia.Props{"user": user})
 }
 
@@ -113,6 +120,8 @@ func (h *UserHandler) Edit(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
+
+	head.Merge(r, head.Head{Title: "Edit user"})
 
 	return inertia.Render("Users/Edit", inertia.Props{"user": user})
 }

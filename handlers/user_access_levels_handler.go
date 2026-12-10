@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"go.laravel.com/db"
+	"go.laravel.com/head"
 	"go.laravel.com/inertia"
 	"go.laravel.com/model"
 	"go.laravel.com/validation"
@@ -62,12 +63,16 @@ func (h *UserAccessLevelHandler) Index(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	head.Merge(r, head.Head{Title: "User access levels"})
+
 	return inertia.Render("UserAccessLevels/Index", inertia.Props{
 		"accessLevels": accessLevels,
 	})
 }
 
 func (h *UserAccessLevelHandler) Create(r *web.Request) *web.Response {
+	head.Merge(r, head.Head{Title: "Create access level"})
+
 	return inertia.Render("UserAccessLevels/Create", inertia.Props{})
 }
 
@@ -106,6 +111,8 @@ func (h *UserAccessLevelHandler) Edit(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
+
+	head.Merge(r, head.Head{Title: "Edit " + accessLevel.Name})
 
 	return inertia.Render("UserAccessLevels/Edit", inertia.Props{
 		"accessLevel": accessLevel,
@@ -161,6 +168,9 @@ func (h *UserAccessLevelHandler) Destroy(r *web.Request) *web.Response {
 	}
 
 	if err := model.Delete(r, &accessLevel); err != nil {
+		return web.Fail(err)
+	}
+	if err := h.sidebarMenuUsecase.ForgetActiveMenus(r); err != nil {
 		return web.Fail(err)
 	}
 

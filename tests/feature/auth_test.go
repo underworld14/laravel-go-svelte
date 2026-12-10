@@ -28,10 +28,11 @@ func TestGuestsAreRedirectedToLogin(t *testing.T) {
 }
 
 func TestUsersCanLogInAndLogOut(t *testing.T) {
+	t.Setenv("APP_NAME", "Laravel")
 	client := tests.New(t)
 	user := client.Create(factories.User)
 
-	client.Get("/login").AssertOK().AssertInertia("Auth/Login")
+	client.Get("/login").AssertOK().AssertInertia("Auth/Login").AssertTitle("Sign in · Laravel")
 
 	client.Post("/login", url.Values{
 		"email":    {user.Email},
