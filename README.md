@@ -38,7 +38,7 @@ A full-stack starter that compiles to **one binary**: Laravel for Go on the serv
 You need Go 1.27+ and Node.js 22.18+ (or 24.11+).
 
 ```bash
-git clone <repository-url> my-app
+git clone https://github.com/underworld14/laravel-go-svelte.git my-app
 cd my-app
 npm install
 cp .env.example .env

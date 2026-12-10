@@ -20,7 +20,7 @@ The `laravel` CLI is optional. This guide uses `go run . <command>`, which does 
 ## 2. Clone the repository
 
 ```bash
-git clone <repository-url> my-app
+git clone https://github.com/underworld14/laravel-go-svelte.git my-app
 cd my-app
 ```
 
@@ -142,7 +142,7 @@ Facts:
 
 Steps:
 1. Check the tools: go version (1.27+), node --version (22.18+ or 24.11+), npm --version. Stop and tell me if one is missing.
-2. Clone <repository-url> into ./<app-name> and cd into it. Skip this step if the repository is already here.
+2. Clone https://github.com/underworld14/laravel-go-svelte.git into ./<app-name> and cd into it. Skip this step if the repository is already here.
 3. Run: go mod download, then npm install.
 4. Run: cp .env.example .env. Set APP_NAME="<app name>" in .env.
 5. Database: use <sqlite|postgres>.
