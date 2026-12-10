@@ -7,6 +7,7 @@ import (
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
 	"go.laravel.com/db"
+	"go.laravel.com/db/postgres"
 	"go.laravel.com/db/sqlite"
 	"go.laravel.com/inertia"
 	"go.laravel.com/web"
@@ -56,7 +57,9 @@ func Options(public fs.FS) laravel.Options {
 		},
 		Views: resources.Views,
 
-		Drivers:    []db.Driver{sqlite.Driver},
+		// Both drivers are compiled in, so DATABASE_URL alone picks SQLite
+		// (sqlite:) or PostgreSQL (postgres://).
+		Drivers:    []db.Driver{sqlite.Driver, postgres.Driver},
 		Migrations: migrations.All,
 		Schema:     schema.Dumps,
 		Seeders:    seeders.All,
