@@ -163,6 +163,9 @@ func (h *UserAccessLevelHandler) Destroy(r *web.Request) *web.Response {
 	if err := model.Delete(r, &accessLevel); err != nil {
 		return web.Fail(err)
 	}
+	if err := h.sidebarMenuUsecase.ForgetActiveMenus(r); err != nil {
+		return web.Fail(err)
+	}
 
 	inertia.Flash(r, "toast", "Access level deleted successfully!")
 

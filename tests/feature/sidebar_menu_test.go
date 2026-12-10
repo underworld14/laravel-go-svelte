@@ -158,8 +158,14 @@ func TestSidebarMenusCRUD(t *testing.T) {
 		t.Fatalf("unexpected updated menu: %#v", updated)
 	}
 
+	client.ActingAs(&actor).Get("/sidebar-menus").
+		AssertProp("sidebarMenus.0.href", "/analytics")
+
 	client.ActingAs(&actor).Delete(updateURL).
 		AssertRedirect("/sidebar-menus")
+
+	client.ActingAs(&actor).Get("/sidebar-menus").
+		AssertPropMissing("sidebarMenus.0")
 
 	count, err := model.Query[models.SidebarMenu]().Count(ctx)
 	if err != nil {
