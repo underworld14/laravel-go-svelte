@@ -51,3 +51,6 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `testing-laravel-go-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
 - `inertia-frontend` — Building Inertia v3 + Svelte 5 + TypeScript pages, forms, page titles, shared props, shadcn-svelte components, and Vite assets.
 - `upgrading-laravel-go` — Upgrading `go.laravel.com` to a newer release, migrating breaking changes, and verifying the app.
+- `svelte-core-bestpractices` — Svelte 5 reactivity, runes, events, and styling rules. Load it before you write or change a `.svelte` file.
+- `svelte-code-writer` — Svelte 5 docs lookup and the autofixer through `npx @sveltejs/mcp`. Run the autofixer on each `.svelte` file that you change.
+- `shadcn-svelte` — Adding, composing, and styling shadcn-svelte components. Use the aliases in `components.json` (`@/components/ui/...`), not `$lib`.
